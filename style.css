@@ -1,0 +1,27 @@
+body {
+  background-color: rgb(194, 194, 194); 
+}
+
+.form-container {
+  width: 1200px;
+  margin: 50px auto;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  overflow: hidden; 
+  backdrop-filter: blur(4px); 
+}
+
+.section {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+  padding: 20px;
+  background-color: transparent;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.section-header {
+  text-align: center;
+  font-weight: bold;
+}

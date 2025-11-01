@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+    <form class="needs-validation" novalidate>
+        <!-- Form -->
+        <div class="container">
+            <div class="form-wrapper">
+                <div class="container form-container">
+                    <div class="section section-header">
+                        <h3>Payment Form</h3>
+                    </div>
+
+                    <div id="formAlert" class="d-none p-2 rounded text-danger bg-danger bg-opacity-25 mb-3"></div>
+
+                    <div class="section section-body">
+
+                        <!-- Card Info -->
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label for="Card" class="form-label">Card</label>
+                                <input type="text" class="form-control" id="Card" placeholder="XXXX XXXX XXXX XXXX"
+                                    aria-label="Card" pattern="\d+" title="Only numbers allowed" required>
+                                <div class="invalid-feedback">
+                                    Please fill the information.
+                                </div>
+                            </div>
+                            <div class="col">
+                                <label for="CVC" class="form-label">CVC #</label>
+                                <input type="text" class="form-control" id="CVC" placeholder="000" aria-label="CVC"
+                                    pattern="\d+" title="Only numbers allowed" required>
+                                <div class="invalid-feedback">
+                                    Please fill the information.
+                                </div>
+                            </div>
+                            <div class="col">
+                                <label for="amount" class="form-label">Amount</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="text" class="form-control" id="amount" placeholder="0.00"
+                                        aria-label="Amount (to the nearest dollar)" pattern="\d+"
+                                        title="Only numbers allowed" required>
+                                    <div class="invalid-feedback">
+                                        Please fill the information.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Info -->
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label for="First Name" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="First Name" aria-label="First name"
+                                    required>
+                                <div class="invalid-feedback">
+                                    Please fill the information.
+                                </div>
+                            </div>
+                            <div class="col">
+                                <label for="Last Name" class="form-label">Second Name</label>
+                                <input type="text" class="form-control" id="Last Name" aria-label="Last Name" required>
+                                <div class="invalid-feedback">
+                                    Please fill the information.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Info -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="inputCity" class="form-label">City</label>
+                                <input type="text" class="form-control" id="inputCity" required>
+                                <div class="invalid-feedback">
+                                    Please fill the information.
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="inputState" class="form-label">State</label>
+                                <select id="inputState" class="form-select" required>
+                                    <option value="" selected disabled>Pick a state</option>
+                                    <option>State1</option>
+                                    <option>State2</option>
+                                    <option>State3</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please fill the information.
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="inputZip" class="form-label">Zip</label>
+                                <input type="text" class="form-control" id="inputZip" pattern="\d+"
+                                    title="Only numbers allowed" required>
+                                <div class="invalid-feedback">
+                                    Please fill the information.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment type + Message -->
+                        <div class="row mb-3 align-items-start">
+                            <!-- Payment type -->
+                            <div class="col-md-6">
+                                <label class="form-label d-block mb-2">We accept:</label>
+                                <div class="p-3 bg-secondary bg-opacity-25 rounded">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="visa"
+                                            value="visa" required>
+                                        <label class="form-check-label" for="visa">
+                                            <i class="fa-brands fa-cc-visa fa-2x text-white"></i>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="paymentMethod"
+                                            id="mastercard" value="mastercard" required>
+                                        <label class="form-check-label" for="mastercard">
+                                            <i class="fa-brands fa-cc-mastercard fa-2x text-white"></i>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="paypal"
+                                            value="paypal" required>
+                                        <label class="form-check-label" for="paypal">
+                                            <i class="fa-brands fa-cc-paypal fa-2x text-white"></i>
+                                        </label>
+                                    </div>
+
+                                    <div class="invalid-feedback">
+                                        Please fill the information.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="col-md-6">
+                                <label for="Message" class="form-label">Message</label>
+                                <textarea class="form-control" id="Message" rows="5"></textarea>
+                                <div class="form-text">Add any notes here</div>
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="border-top pt-3 mt-4 d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Send</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+    </form>
+
+    <script>
+        // Seleccionamos todos los formularios
+        const forms = document.querySelectorAll('.needs-validation');
+
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault(); // evita recargar
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated'); // activa los estilos de Bootstrap
+            }, false);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
